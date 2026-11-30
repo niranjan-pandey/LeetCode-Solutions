@@ -1,0 +1,25 @@
+class Cashier {
+
+    int n, discount;
+    int customerNo = 0;
+    Map<Integer,Integer> map = new HashMap<>();
+
+    public Cashier(int n, int discount, int[] products, int[] prices) {
+        this.n = n;
+        this.discount = discount;
+        for(int i = 0; i < products.length; i++)
+            map.put(products[i], prices[i]);
+    }
+    
+    public double getBill(int[] product, int[] amount) {
+        customerNo++;  
+        long bill = 0;
+        for(int i = 0; i < product.length; i++) 
+            bill += (map.get(product[i]) * amount[i]);
+
+        if(customerNo % n == 0) 
+            return bill * (100 - discount) / 100.0;
+
+        return bill;    
+    }
+}

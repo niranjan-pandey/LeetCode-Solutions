@@ -1,0 +1,31 @@
+class Solution {
+    public int minimumAverageDifference(int[] nums) {
+
+        //TC = O(n)
+        //SC = O(1)
+        
+        long lSum = 0;
+        long rSum = 0;
+        for(int num : nums) rSum += num;
+
+        int result = -1;
+        long minDiff = Integer.MAX_VALUE; 
+
+        int n = nums.length;   
+        for(int i = 0; i < n; i++) {
+
+            rSum -= nums[i];
+            lSum += nums[i];
+
+            long lA = lSum / (i+1);
+            long rA = rSum == 0 ? 0 : rSum / (n-i-1);
+
+            long curDiff = Math.abs(lA-rA);
+            if(curDiff < minDiff) {
+                result = i;
+                minDiff = curDiff;
+            }
+        }
+        return result;
+    }
+}

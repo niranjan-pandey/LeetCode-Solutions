@@ -1,0 +1,40 @@
+class Solution {
+    public boolean matchReplacement(String s, String sub, char[][] mappings) {
+
+        //TC = O(n*m)
+        //SC = O(K)
+
+        if(sub.length() > s.length())
+            return false;
+        
+        Map<Character,String> map = new HashMap<>();
+        for(char[] x : mappings) {
+            char u = x[0];
+            char v = x[1];
+            if(!map.containsKey(u))
+                map.put(u, v+"");
+            else
+                map.put(u, map.get(u)+v);    
+        }
+
+        int n = s.length();
+        int m = sub.length();
+        for(int i = 0; i <= n-m; i++) {
+            boolean canMake = true;
+            for(int j = 0; j < m; j++) {
+                if(s.charAt(i+j) == sub.charAt(j))
+                    continue;
+
+                if(!map.containsKey(sub.charAt(j))) {
+                    canMake = false; break;
+                }    
+                
+                if(map.get(sub.charAt(j)).indexOf(s.charAt(i+j)) == -1) {
+                    canMake = false; break;
+                }
+            }
+            if(canMake) return true;
+        }
+        return false;
+    }
+}

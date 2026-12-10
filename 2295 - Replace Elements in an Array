@@ -1,0 +1,23 @@
+class Solution {
+    public int[] arrayChange(int[] nums, int[][] operations) {
+
+        //TC = O(n + m)
+        //SC = O(m)
+
+        Map<Integer,Integer> map = new HashMap<>();
+        
+        int n = nums.length;
+        for(int i = 0; i < n; i++)
+            map.put(nums[i], i);
+
+        for(int[] op : operations) {
+            int x = op[0];
+            int y = op[1];
+            int Idx = map.get(x);
+            map.remove(x);
+            map.put(y, Idx);
+            nums[Idx] = y;
+        }
+        return nums;
+    }
+}

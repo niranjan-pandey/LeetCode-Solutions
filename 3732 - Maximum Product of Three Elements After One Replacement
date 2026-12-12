@@ -1,0 +1,20 @@
+class Solution {
+    public long maxProduct(int[] nums) {
+
+        //TC = O(n)
+        //SC = O(1)
+        
+        long a = 0;
+        long b = 0;
+        for(int num : nums) {
+            int c = Math.abs(num);
+            if(c > a) {
+                b = a;
+                a = c;
+            } else if(c > b) {
+                b = c;
+            }
+        }
+        return a * b * 100000L;    
+    }
+}
